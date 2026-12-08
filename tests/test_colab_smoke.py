@@ -5,6 +5,7 @@ import json
 import signal
 import subprocess
 from pathlib import Path
+from types import SimpleNamespace
 
 import pytest
 
@@ -41,6 +42,7 @@ def fake_cli(monkeypatch, tmp_path):
                 stdout = "[colab] No active sessions found on server."
                 stderr = "Authentication failed"
         elif verb == "new":
+            controls["name"] = args[1]
             active[ENDPOINT] = args[1]
             if controls.get("interrupt"):
                 signal.raise_signal(signal.SIGTERM)
@@ -73,8 +75,6 @@ def fake_cli(monkeypatch, tmp_path):
                 active.pop(ENDPOINT, None)
         else:
             pytest.fail(f"Unexpected CLI call {command!r}")
-        if verb == "new":
-            controls["name"] = args[1]
         return subprocess.CompletedProcess(command, code, stdout, stderr)
 
     def run(output, **overrides):
@@ -83,13 +83,15 @@ def fake_cli(monkeypatch, tmp_path):
         assert OTHER in active
         return result, json.loads((output / "report.json").read_bytes())
 
-    # Save the friendly name before invoking a simulated allocation that raises.
-    def remember_name(command, **kwargs):
-        if command[1] == "new":
-            controls["name"] = command[3]
-        return invoke(command, **kwargs)
-
-    monkeypatch.setattr(colab_smoke.subprocess, "run", remember_name)
+    monkeypatch.setattr(
+        colab_smoke,
+        "subprocess",
+        SimpleNamespace(
+            run=invoke,
+            DEVNULL=subprocess.DEVNULL,
+            TimeoutExpired=subprocess.TimeoutExpired,
+        ),
+    )
     return run, commands
 
 
