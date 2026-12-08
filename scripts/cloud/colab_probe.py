@@ -7,6 +7,7 @@ import os
 import platform
 import shutil
 import subprocess
+import sys
 from importlib.metadata import PackageNotFoundError, version
 from pathlib import Path
 
@@ -33,6 +34,28 @@ def installed(distribution: str) -> str | None:
 
 def command_output(*command: str) -> str:
     return subprocess.check_output(command, text=True, timeout=10).strip()
+
+
+def cuda_tensor_check() -> dict:
+    """Try a bounded operation with stock Torch and keep inventory on failure."""
+    if installed("torch") is None:
+        return {"status": "torch_not_installed"}
+    code = (
+        "import torch; "
+        "value = torch.tensor([1, 2], device='cuda').sum().item(); "
+        "assert value == 3; print(torch.version.cuda)"
+    )
+    try:
+        result = subprocess.run(
+            [sys.executable, "-I", "-c", code], capture_output=True, text=True, timeout=10
+        )
+    except subprocess.TimeoutExpired:
+        return {"status": "timed_out"}
+    except OSError:
+        return {"status": "failed_to_start"}
+    if result.returncode:
+        return {"status": "failed", "exit_code": result.returncode}
+    return {"status": "passed", "torch_build_cuda": result.stdout.strip()}
 
 
 def gpu_inventory() -> dict:
@@ -72,6 +95,7 @@ def gpu_inventory() -> dict:
             name: installed(name)
             for name in ("torch", "torchvision", "numpy", "spconv-cu118", "torch-scatter")
         },
+        "cuda_tensor_check": cuda_tensor_check(),
     }
 
 

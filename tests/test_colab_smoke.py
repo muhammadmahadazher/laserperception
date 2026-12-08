@@ -14,6 +14,8 @@ from scripts.cloud import colab_probe, colab_smoke
 ENDPOINT = "m-owned"
 OTHER = "m-other"
 USAGE = "Current balance: 201.50 compute units\nUsage rate: 0.00/hr\nActive assignments: 1\n"
+ACCOUNT = "owner@example.test"
+UNQUOTED_T4 = ["--gpu", "T4", "--allow-unquoted-t4", "--expected-account", ACCOUNT]
 
 
 @pytest.fixture
@@ -32,7 +34,13 @@ def fake_cli(monkeypatch, tmp_path):
         assert 0 < kwargs["timeout"] <= 90
         stdout, stderr, code = "", "", 0
         if verb == "usage":
-            stdout = USAGE
+            stdout = controls.get("usage", USAGE)
+            if ENDPOINT in active:
+                stdout = stdout.replace("0.00/hr", "1.50/hr").replace(
+                    "assignments: 1", "assignments: 2"
+                )
+        elif verb == "whoami":
+            stdout = f"Auth provider: oauth2\nEmail:         {controls.get('account', ACCOUNT)}\n"
         elif verb == "sessions":
             stdout = "\n".join(
                 f"[{name}] {endpoint} | Hardware: CPU | Shape: Standard | Variant: DEFAULT"
@@ -43,6 +51,7 @@ def fake_cli(monkeypatch, tmp_path):
                 stderr = "Authentication failed"
         elif verb == "new":
             controls["name"] = args[1]
+            controls["accelerator"] = args[3] if len(args) == 4 else "CPU"
             active[ENDPOINT] = args[1]
             if controls.get("interrupt"):
                 signal.raise_signal(signal.SIGTERM)
@@ -55,13 +64,14 @@ def fake_cli(monkeypatch, tmp_path):
             if controls.get("interrupt_upload"):
                 signal.raise_signal(signal.SIGTERM)
         elif verb == "exec":
-            assert Path(args[3]).read_text().strip().endswith("write_receipt('CPU')")
+            accelerator = controls["accelerator"]
+            assert Path(args[3]).read_text().strip().endswith(f"write_receipt({accelerator!r})")
             if controls.get("timeout"):
                 raise subprocess.TimeoutExpired(command, kwargs["timeout"])
             if controls.get("exec_failure"):
                 code = 1
             else:
-                colab_probe.write_receipt("CPU")
+                colab_probe.write_receipt(accelerator)
         elif verb == "download":
             assert args[2] == colab_smoke.REMOTE_RECEIPT
             receipt = colab_probe.RECEIPT.read_bytes()
@@ -79,9 +89,9 @@ def fake_cli(monkeypatch, tmp_path):
             pytest.fail(f"Unexpected CLI call {command!r}")
         return subprocess.CompletedProcess(command, code, stdout, stderr)
 
-    def run(output, **overrides):
+    def run(output, extra=(), **overrides):
         controls.update(overrides)
-        result = colab_smoke.main(["--output", str(output)])
+        result = colab_smoke.main(["--output", str(output), *extra])
         assert OTHER in active
         return result, json.loads((output / "report.json").read_bytes())
 
@@ -93,6 +103,9 @@ def fake_cli(monkeypatch, tmp_path):
             DEVNULL=subprocess.DEVNULL,
             TimeoutExpired=subprocess.TimeoutExpired,
         ),
+    )
+    monkeypatch.setattr(
+        colab_probe, "gpu_inventory", lambda: {"accelerator": "Tesla T4", "vram_mib": 15000}
     )
     return run, commands
 
@@ -166,3 +179,73 @@ def test_gpu_preflight_refuses_missing_cpu_evidence(fake_cli, tmp_path):
     )
     assert result == 1
     assert [command[0] for command in commands] == ["usage", "sessions"]
+
+
+@pytest.mark.parametrize(
+    "args",
+    [
+        ["--gpu", "T4"],
+        [*UNQUOTED_T4, "--confirmed-rate", "1.5"],
+        ["--gpu", "L4", "--allow-unquoted-t4", "--expected-account", ACCOUNT],
+        ["--gpu", "T4", "--allow-unquoted-t4"],
+    ],
+)
+def test_invalid_rate_options_refuse_before_provider_calls(fake_cli, tmp_path, args):
+    _, commands = fake_cli
+    with pytest.raises(SystemExit) as error:
+        colab_smoke.main(
+            ["--output", str(tmp_path / "gpu"), "--cpu-evidence", str(tmp_path), *args]
+        )
+    assert error.value.code == 2
+    assert not commands
+
+
+@pytest.fixture
+def cpu_evidence(tmp_path, fake_cli):
+    run, commands = fake_cli
+    evidence = tmp_path / "cpu"
+    assert run(evidence)[0] == 0
+    colab_probe.RECEIPT.unlink()  # The next allocation has a fresh remote filesystem.
+    commands.clear()
+    return ["--cpu-evidence", str(evidence)]
+
+
+def test_unquoted_t4_records_unknown_advance_rate_and_live_usage(fake_cli, tmp_path, cpu_evidence):
+    run, commands = fake_cli
+    result, report = run(tmp_path / "gpu", [*UNQUOTED_T4, *cpu_evidence])
+    assert result == 0
+    assert report["account_verified"] is True
+    assert report["backend_assignments_before"] == 1
+    assert report["advance_rate_status"] == "unknown"
+    assert report["confirmed_rate_per_hour"] is None
+    assert report["five_minute_estimated_units"] is None
+    assert report["usage_during"]["rate_per_hour"] == "1.50"
+    assert report["teardown"] == "verified"
+    assert commands[:3] == [("whoami",), ("usage",), ("sessions",)]
+    assert [call for call in commands if call[0] == "new"] == [
+        ("new", "-s", report["session"], "--gpu", "T4")
+    ]
+
+
+@pytest.mark.parametrize("failure", ["exec_failure", "interrupt_upload"])
+def test_unquoted_t4_stops_exact_assignment_once_on_failure(
+    fake_cli, tmp_path, cpu_evidence, failure
+):
+    run, commands = fake_cli
+    result, report = run(tmp_path / "gpu", [*UNQUOTED_T4, *cpu_evidence], **{failure: True})
+    assert result == 1
+    assert report["teardown"] == "verified"
+    assert sum(call[0] == "new" for call in commands) == 1
+    assert commands[-3:] == [("stop", "-s", ENDPOINT), ("sessions",), ("usage",)]
+
+
+@pytest.mark.parametrize(
+    "blocker", [{"account": "other@example.test"}, {"usage": USAGE.replace("201.50", "0.00")}]
+)
+def test_unquoted_t4_verifies_account_and_balance(fake_cli, tmp_path, cpu_evidence, blocker):
+    run, commands = fake_cli
+    result, report = run(tmp_path / "gpu", [*UNQUOTED_T4, *cpu_evidence], **blocker)
+    assert result == 1
+    assert report["teardown"] == "not_allocated"
+    assert not any(call[0] == "new" for call in commands)
+    assert "other@example.test" not in json.dumps(report)

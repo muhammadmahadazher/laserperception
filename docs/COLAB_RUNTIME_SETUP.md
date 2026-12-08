@@ -75,7 +75,8 @@ cleanup.
 
 After CPU success, confirm the intended account and the lowest-cost available accelerator suitable
 for a setup probe. T4 is sufficient when available. Use the account's current GPU rate if shown
-before connection. If account, capacity, rate or teardown cannot be verified, skip GPU allocation.
+before connection. The default requires a confirmed rate. Skip GPU allocation if account,
+capacity, or the cleanup path cannot be verified.
 `colab usage` reports the account's current aggregate rate and does not quote a new GPU. Supply
 the confirmed rate in CU/hour, including zero only if the account confirms a zero rate.
 
@@ -90,9 +91,25 @@ if ($cpuResult -eq 0) {
 From the same private WSL session, the GPU equivalent is
 `python3 colab_smoke.py --output gpu --cpu-evidence cpu --gpu T4 --confirmed-rate <confirmed-rate>`.
 
+When the provider gives no advance rate, a separately authorized one-off T4 setup probe can use
+the explicit opt-in below. It verifies the Google account, positive balance, and backend session
+listing before attempting one allocation. The opt-in is mutually exclusive with `--confirmed-rate`
+and permits only T4. It never retries the allocation or substitutes another accelerator.
+
+```bash
+read -r -p 'Expected Google account email: ' lp_colab_account
+python3 colab_smoke.py --output gpu --cpu-evidence cpu --gpu T4 \
+  --allow-unquoted-t4 --expected-account "$lp_colab_account"
+unset lp_colab_account
+```
+
+The report marks the advance rate unknown and leaves the five-minute estimate empty. It attempts
+one bounded `colab usage` reading during the unquoted probe. This is an account-wide snapshot.
+
 Run at most one GPU allocation for the Phase 1 pass. The receipt records GPU name, ID, VRAM,
 driver, compute capability, Python, toolkit/compiler/header/library observations, and installed
-package versions using metadata. Stop immediately after collecting it. Before and after usage
+package versions using metadata. If stock Torch is installed, it also tries a tiny CUDA tensor
+operation with a ten-second limit. Stop immediately after collecting it. Before and after usage
 are account snapshots. Rate × five minutes is a planning estimate. A balance delta may include
 other sessions and may lag the provider's accounting.
 

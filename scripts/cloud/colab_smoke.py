@@ -196,7 +196,14 @@ def run_probe(
         (output / "receipt.json").write_bytes(receipt.read_bytes())
 
 
-def gpu_preflight(rate: Decimal, cpu_evidence: Path, before: dict | None) -> None:
+def verify_account(expected: str, deadline: float) -> None:
+    output = cli("whoami", deadline=deadline)
+    emails = re.findall(r"^Email:[ \t]+(\S+)[ \t]*$", output, re.MULTILINE)
+    if [email.casefold() for email in emails] != [expected.casefold()]:
+        raise SmokeError("Authenticated Colab identity did not match the intended account")
+
+
+def gpu_preflight(rate: Decimal | None, cpu_evidence: Path, before: dict | None) -> None:
     try:
         cpu_report = json.loads((cpu_evidence / "report.json").read_bytes())
         receipt = cpu_evidence / "receipt.json"
@@ -216,7 +223,10 @@ def gpu_preflight(rate: Decimal, cpu_evidence: Path, before: dict | None) -> Non
         ) from None
     if before is None:
         raise SmokeError("GPU smoke requires a verified account usage reading")
-    if Decimal(before["balance"]) < rate / 12:
+    balance = Decimal(before["balance"])
+    if rate is None and balance <= 0:
+        raise SmokeError("An unquoted T4 probe requires a positive compute-unit balance")
+    if rate is not None and balance < rate / 12:
         raise SmokeError("Insufficient balance for five minutes at the confirmed rate")
 
 
@@ -239,16 +249,27 @@ def smoke(args: argparse.Namespace, interrupted: Callable[[], bool]) -> int:
     }
     try:
         preflight = time.monotonic() + 45
+        if args.allow_unquoted_t4:
+            report["advance_rate_status"] = "unknown"
+            report["confirmed_rate_per_hour"] = None
+            report["five_minute_estimated_units"] = None
+            report["usage_during"] = None
+        if args.expected_account:
+            verify_account(args.expected_account, preflight)
+            report["account_verified"] = True
         report["usage_before"] = usage(preflight)
         active = sessions(preflight)
+        if args.allow_unquoted_t4:
+            report["backend_assignments_before"] = len(active)
         if name in active.values():
             raise SmokeError(f"Session name already active: {name}")
         gpu_args = []
         if args.gpu:
             gpu_preflight(args.confirmed_rate, args.cpu_evidence, report["usage_before"])
             gpu_args = ["--gpu", args.gpu]
-            report["confirmed_rate_per_hour"] = str(args.confirmed_rate)
-            report["five_minute_estimated_units"] = str(args.confirmed_rate / 12)
+            if args.confirmed_rate is not None:
+                report["confirmed_rate_per_hour"] = str(args.confirmed_rate)
+                report["five_minute_estimated_units"] = str(args.confirmed_rate / 12)
         if interrupted():
             raise SmokeError("Interrupted before allocation")
         print(f"Starting {name}. Cleanup: colab stop -s {name}", flush=True)
@@ -265,6 +286,10 @@ def smoke(args: argparse.Namespace, interrupted: Callable[[], bool]) -> int:
             print(f"{name} backend assignment {report['endpoint']}", flush=True)
             if interrupted():
                 raise SmokeError("Interrupted after allocation")
+            if args.allow_unquoted_t4:
+                report["usage_during"] = usage(min(job_deadline, time.monotonic() + 12))
+                if interrupted():
+                    raise SmokeError("Interrupted during usage check")
             run_probe(name, accelerator, args.output, job_deadline, interrupted)
             report["receipt_sha256"] = hashlib.sha256(
                 (args.output / "receipt.json").read_bytes()
@@ -306,12 +331,23 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument(
         "--cpu-evidence", type=Path, help="Evidence directory from a successful CPU smoke"
     )
-    parser.add_argument(
+    rates = parser.add_mutually_exclusive_group()
+    rates.add_argument(
         "--confirmed-rate", type=nonnegative_rate, help="Account-confirmed GPU CU/hour"
     )
+    rates.add_argument(
+        "--allow-unquoted-t4", action="store_true", help="Permit one T4 probe without a rate quote"
+    )
+    parser.add_argument(
+        "--expected-account", help="Google account email expected from colab whoami"
+    )
     args = parser.parse_args(argv)
-    if args.gpu and (args.confirmed_rate is None or args.cpu_evidence is None):
-        parser.error("--gpu requires --cpu-evidence and an account-confirmed --confirmed-rate")
+    if args.allow_unquoted_t4 and (args.gpu != "T4" or not args.expected_account):
+        parser.error("--allow-unquoted-t4 requires --gpu T4 and --expected-account")
+    if args.gpu and args.cpu_evidence is None:
+        parser.error("--gpu requires --cpu-evidence")
+    if args.gpu and args.confirmed_rate is None and not args.allow_unquoted_t4:
+        parser.error("--gpu requires --confirmed-rate or explicit --allow-unquoted-t4")
 
     interrupted = False
 
