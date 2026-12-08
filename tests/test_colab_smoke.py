@@ -52,6 +52,8 @@ def fake_cli(monkeypatch, tmp_path):
         elif verb == "upload":
             assert args[3] == colab_smoke.REMOTE_FIXTURE
             colab_probe.FIXTURE.write_bytes(Path(args[2]).read_bytes())
+            if controls.get("interrupt_upload"):
+                signal.raise_signal(signal.SIGTERM)
         elif verb == "exec":
             assert Path(args[3]).read_text().strip().endswith("write_receipt('CPU')")
             if controls.get("timeout"):
@@ -120,7 +122,9 @@ def test_colab_cpu_round_trip(fake_cli, tmp_path):
     ]
 
 
-@pytest.mark.parametrize("failure", ["exec_failure", "timeout", "interrupt", "invalid_receipt"])
+@pytest.mark.parametrize(
+    "failure", ["exec_failure", "timeout", "interrupt", "interrupt_upload", "invalid_receipt"]
+)
 def test_job_failure_still_releases_runtime(fake_cli, tmp_path, failure):
     run, commands = fake_cli
     result, report = run(tmp_path / "evidence", **{failure: True})
@@ -130,6 +134,8 @@ def test_job_failure_still_releases_runtime(fake_cli, tmp_path, failure):
     assert ("stop", "-s", ENDPOINT) in commands
     if failure == "interrupt":
         assert not any(command[0] == "upload" for command in commands)
+    if failure == "interrupt_upload":
+        assert not any(command[0] == "exec" for command in commands)
 
 
 @pytest.mark.parametrize("failure", ["stop_failure", "unverified", "unknown_allocation"])

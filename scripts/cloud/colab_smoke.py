@@ -9,6 +9,7 @@ import signal
 import subprocess
 import sys
 import time
+from collections.abc import Callable
 from datetime import datetime, timezone
 from decimal import Decimal, InvalidOperation
 from pathlib import Path
@@ -169,7 +170,13 @@ def validate_receipt(path: Path, accelerator: str) -> None:
         ) from None
 
 
-def run_probe(name: str, accelerator: str, output: Path, deadline: float) -> None:
+def run_probe(
+    name: str,
+    accelerator: str,
+    output: Path,
+    deadline: float,
+    interrupted: Callable[[], bool],
+) -> None:
     with TemporaryDirectory(prefix="lp-colab-") as scratch:
         root = Path(scratch)
         fixture = root / "fixture.txt"
@@ -179,7 +186,11 @@ def run_probe(name: str, accelerator: str, output: Path, deadline: float) -> Non
         probe.write_text(f"{source}\nwrite_receipt({accelerator!r})\n", encoding="utf-8")
         receipt = root / "receipt.json"
         cli("upload", "-s", name, str(fixture), REMOTE_FIXTURE, deadline=deadline)
+        if interrupted():
+            raise SmokeError("Interrupted after fixture upload")
         cli("exec", "-s", name, "-f", str(probe), deadline=deadline, limit=60)
+        if interrupted():
+            raise SmokeError("Interrupted after remote execution")
         cli("download", "-s", name, REMOTE_RECEIPT, str(receipt), deadline=deadline)
         validate_receipt(receipt, accelerator)
         (output / "receipt.json").write_bytes(receipt.read_bytes())
@@ -209,7 +220,7 @@ def gpu_preflight(rate: Decimal, cpu_evidence: Path, before: dict | None) -> Non
         raise SmokeError("Insufficient balance for five minutes at the confirmed rate")
 
 
-def smoke(args: argparse.Namespace, interrupted) -> int:
+def smoke(args: argparse.Namespace, interrupted: Callable[[], bool]) -> int:
     accelerator = args.gpu or "CPU"
     name = f"lp-smoke-{uuid4().hex[:12]}"
     args.output.mkdir(parents=True, exist_ok=False)
@@ -254,7 +265,7 @@ def smoke(args: argparse.Namespace, interrupted) -> int:
             print(f"{name} backend assignment {report['endpoint']}", flush=True)
             if interrupted():
                 raise SmokeError("Interrupted after allocation")
-            run_probe(name, accelerator, args.output, job_deadline)
+            run_probe(name, accelerator, args.output, job_deadline, interrupted)
             report["receipt_sha256"] = hashlib.sha256(
                 (args.output / "receipt.json").read_bytes()
             ).hexdigest()
