@@ -48,13 +48,29 @@ accepted processes and 2,568 calls. Its
 and persistence of the positive H5-over-H10 Car direction, without an intensity-causality claim.
 The prospective [S2 scientific protocol](m8/M8_S2_PROTOCOL.md) and S1-derived paired partitions
 are frozen. Its [CPU-only input freeze](m8/M8_S2_INPUT_FREEZE.md) records the complete ledger,
-exact 1,712/1,712 M7 XYZT identity proof, and fresh-adapter replay. Runtime binding and separate
-inference authorization remain pending. S2 detector execution is unstarted.
+exact 1,712/1,712 M7 XYZT identity proof, and fresh-adapter replay. The October repeatability campaign
+accepted 280 calls. Full-corpus execution remains pending. A later Colab T4 setup probe recorded
+stock compatibility and verified teardown.
 
 ## Future directions
 
-The next M8 step is external-runtime qualification and binding under the frozen S2 gates;
-inference requires separate owner authorization. Other future work includes segmentation-model integration, broader
+The next M8 runtime must qualify and bind under the frozen S2 gates. Full-corpus inference
+requires separate owner authorization. Other future work includes segmentation-model integration, broader
 learned representations, camera fusion, physical-sensor validation, deployment optimization on
 specifically available hardware, and productionization. Each requires explicit
 scope, evidence gates, and applicable hardware/runtime authorization.
+
+## Research backlog
+
+**Hypothesis — fixed-budget, region-adaptive sweep selection.** At a fixed historical-point budget
+per frame, a causal policy could allocate more older sweeps to sparse, motion-consistent regions
+and favor recent sweeps in fast-moving or poorly aligned regions. This is a separate experiment
+outside frozen S2.
+
+Closest prior work includes [VADet](https://arxiv.org/abs/2411.13186), which varies history per
+object by observed properties, and [MSF](https://arxiv.org/abs/2303.08316), which pools past points
+in motion-propagated proposal regions. Compare against recent-only, uniformly spaced, and seeded
+random sweep selection with identical historical-point caps, history span, detector, and target
+points. Tune on development sequences and lock the policy before evaluation on held-out sequences.
+Report per-class and range/motion-stratified detection metrics, point-budget utilization, and
+latency including selection. Avoid ground-truth access during selection.

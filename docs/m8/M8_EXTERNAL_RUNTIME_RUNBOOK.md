@@ -176,6 +176,6 @@ or scientific verifier. Historical evidence and algorithms are unchanged.
 
 The completed zero-intensity raw measurement had a separate authorization bound to its A40 runtime;
 it grants no permission for new execution. See [Project status](../PROJECT_STATUS.md) for current
-scientific state. B2/C2/D2/F2 are unauthorized. S2 and training have not started. This engineering
-runbook grants no execution permission by itself; each
+scientific state. The October S2 repeatability result does not authorize the full corpus. This
+engineering runbook grants no execution permission by itself; each
 external qualification or scientific stage still requires the applicable direct owner scope.
