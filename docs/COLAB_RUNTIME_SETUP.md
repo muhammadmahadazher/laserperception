@@ -26,6 +26,22 @@ commands are read-only with respect to runtime allocation. Keep the CLI's local 
 session state and history in WSL. Keep authorization URLs and codes out of transcripts and Drive.
 The CLI shows account-level balance, aggregate rate and assignment count.
 
+On headless Ubuntu WSL, OAuth needs a working Secret Service keyring across CLI calls. If the
+normal WSL terminal has no user D-Bus/Secret Service, install the OS keyring once with
+`sudo apt-get install --no-install-recommends gnome-keyring` (omit `sudo` as root). Start a
+private session with `dbus-run-session -- bash -l`, then run these commands in that terminal:
+
+```bash
+export PATH="$HOME/.local/bin:$PATH"
+read -rsp 'Keyring password (choose one on first use): ' lp_colab_keyring_password; printf '\n'
+printf '%s' "$lp_colab_keyring_password" | gnome-keyring-daemon --unlock --components=secrets
+unset lp_colab_keyring_password
+colab usage
+colab sessions
+```
+
+Keep that terminal open for the smoke so each CLI process can reach the unlocked keyring.
+
 ## CPU smoke from the Windows checkout
 
 From the LaserPerception root in PowerShell, stage two small scripts on the local Windows volume
@@ -37,9 +53,14 @@ $stage = Join-Path $env:LOCALAPPDATA "Temp\lp-colab-$id"
 New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item scripts/cloud/colab_smoke.py, scripts/cloud/colab_probe.py -Destination $stage
 $linux = (wsl --cd /tmp --exec wslpath -a $stage).Trim()
+Write-Output $linux
 wsl --cd $linux --exec bash -lc 'export PATH="$HOME/.local/bin:$PATH"; python3 colab_smoke.py --output cpu'
 $cpuResult = $LASTEXITCODE
 ```
+
+For a private D-Bus session, use the staged path printed above and run the smoke in the
+terminal where you signed in with `cd "<printed WSL path>"` and
+`python3 colab_smoke.py --output cpu`. Check `$?` there for the exit code.
 
 The bridge creates a unique named session, verifies its backend assignment ID, uploads the
 fixture, executes the remote probe, downloads a small receipt, and checks the fixture SHA256.
@@ -65,6 +86,9 @@ if ($cpuResult -eq 0) {
     wsl --cd $linux --exec bash -lc 'export PATH="$HOME/.local/bin:$PATH"; python3 colab_smoke.py --output gpu --cpu-evidence cpu --gpu "$1" --confirmed-rate "$2"' _ $gpu $confirmedRate
 }
 ```
+
+From the same private WSL session, the GPU equivalent is
+`python3 colab_smoke.py --output gpu --cpu-evidence cpu --gpu T4 --confirmed-rate <confirmed-rate>`.
 
 Run at most one GPU allocation for the Phase 1 pass. The receipt records GPU name, ID, VRAM,
 driver, compute capability, Python, toolkit/compiler/header/library observations, and installed
