@@ -123,6 +123,15 @@ On December 11, the pinned Torch 2.1.0+cu118 and TensorRT 8.6.1 imported in that
 same process in an isolated, driverless Linux CPU environment. The TensorRT wheels resolved
 CUDA 12 cuBLAS through the Python environment while Torch retained its CUDA 11 libraries. The
 CUDA 11.8 compiler prefix stays separate. The import check used zero Colab compute units.
+
+A separate December 11 T4 qualification attempt verified the staged inputs, passed the CUDA
+development and Torch–TensorRT import gates, and built and imported all seven `sm_75` extensions.
+Native bundle packaging stopped when `nvidia-smi` exited 12 while loading NVML. The assignment
+was released after 21 minutes 54 seconds, with a separate session listing confirming removal.
+The worker stopped before producing an input-gate receipt. The revised worker checks NVML access
+in its isolated environment before building. That change passed a CPU fixture and awaits live
+verification.
+
 Fresh worker qualification and zero-forward candidate readiness remain pending for Colab.
 
 ## Independent external evaluation
