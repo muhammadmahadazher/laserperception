@@ -66,8 +66,9 @@ This does not establish intensity causality. The prospective
 Its [CPU-only input freeze](docs/m8/M8_S2_INPUT_FREEZE.md) records the complete B2/C2/D2/F2
 ledger, 1,712/1,712 exact M7 XYZT projections, and a 28-condition fresh-adapter replay.
 The October S2 repeatability campaign accepted 280 calls across ten processes. Full-corpus
-execution remains pending. A Colab T4 probe checked stock toolchain and CUDA compatibility.
-See [project status](docs/PROJECT_STATUS.md) for current authorization and runtime requirements.
+execution remains pending. The [project status](docs/PROJECT_STATUS.md) records the Colab T4
+setup probe, the seven-extension native build, the CPU TensorRT import result, and the current
+authorization and runtime requirements.
 
 ## Quick start — CPU first
 

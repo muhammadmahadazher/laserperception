@@ -113,6 +113,18 @@ and produced zero detector calls or new GPU spend. The December 8 Colab T4 setup
 stock toolchain and hardware information, passed a small stock-Torch CUDA operation, and verified
 runtime teardown. It executed zero detector calls and granted no S2 authorization.
 
+On December 10, a separate Colab T4 passed the frozen S2 development gate with Python 3.10.22,
+CUDA 11.8.89, and GCC/G++ 11.4.0. All seven pinned DSVT extensions built and imported with
+`sm_75` code. The assignment was removed and independently verified after 20 minutes 21 seconds.
+The build receipts contain binary hashes and logs. A fresh worker build is needed to create a
+reusable native artifact bundle.
+
+On December 11, the pinned Torch 2.1.0+cu118 and TensorRT 8.6.1 imported in that order in the
+same process in an isolated, driverless Linux CPU environment. The TensorRT wheels resolved
+CUDA 12 cuBLAS through the Python environment while Torch retained its CUDA 11 libraries. The
+CUDA 11.8 compiler prefix stays separate. The import check used zero Colab compute units.
+Fresh worker qualification and zero-forward candidate readiness remain pending for Colab.
+
 ## Independent external evaluation
 
 OmniLink independently evaluated historical v0.3.0 using synthetic OmniSim scenes. Transform and

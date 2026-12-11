@@ -7,6 +7,9 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the verified S2 native extension build on a Colab T4 and the pinned Torch and TensorRT
+  import check in an isolated Linux CPU environment. Colab qualification remains pending.
+
 - Require prospective S2 full candidate initialization with a zero-forward readiness receipt
   before sizing/repeatability/full authorization. Pin torchvision and the audited eager import
   dependencies; preserve the historical zero-call sizing failure. No GPU or science executed.
