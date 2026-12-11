@@ -24,9 +24,10 @@ and scientific interpretation are published. It did not recover severe Pedestria
 the positive H5-over-H10 Car direction persisted; intensity causality is not established. The
 prospective S2 scientific protocol and S1-derived paired partitions are frozen. Its CPU-only
 input implementation, ledger, 1,712/1,712 M7 XYZT identity proof, and fresh replay are recorded
-in `docs/m8/M8_S2_INPUT_FREEZE.md`. Runtime binding and separate inference authorization remain
-pending; S2 detector execution and training have not started. No
-scientific inference may run without a fresh, explicit, runtime-specific owner authorization.
+in `docs/m8/M8_S2_INPUT_FREEZE.md`. The October S2 repeatability campaign accepted 280 calls;
+the full corpus remains pending. See `docs/PROJECT_STATUS.md` for current results, including the
+Colab T4 setup probe. Scientific inference requires a fresh, explicit, runtime-specific owner
+authorization.
 
 Within that frozen history, M6c is complete with a positive final R3 projected-reference ROS
 validation result; preserve the original R2 failure and D1 diagnosis. M5 remains conditional and inactive
@@ -60,12 +61,11 @@ pipeline remain tested, supported, parked experimental infrastructure and must n
   processes and 2,568 calls on a newly qualified A40; its raw result and separate scientific
   interpretation are published. The prospective S2 protocol, denominator-stability and
   multi-realization partition rules are frozen. CPU-only input implementation, ledger, and exact
-  M7 identity proof are frozen. Runtime binding and separate owner authorization remain required
-  before B2/C2/D2/F2 detector execution.
+  M7 identity proof are frozen. A fresh runtime requires its own binding and scope-specific owner
+  authorization before detector execution.
 - A new runtime must undergo GT-blind qualification, machine-specific policy binding, a repeated
   Stage R, owner review, and a new authorization before primary inference.
-- Zero-intensity measurement and interpretation are published. S2 protocol is frozen;
-  B2/C2/D2/F2 execution, S2, and training are not authorized.
+- The S2 full corpus and training require separate owner authorization.
 
 Do not add training, another detector, INT8, unrelated tracking research, camera fusion, custom CUDA, Jetson tuning
 without hardware, localization, vendor SDK drivers, unrelated optimization, or unrelated features

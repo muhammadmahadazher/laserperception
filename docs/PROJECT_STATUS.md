@@ -87,9 +87,11 @@ but failed full model initialization because torchvision was absent, with zero e
 scientific calls; its A40 Pod was deleted. The prospective
 [candidate-readiness gate](m8/M8_S2_CANDIDATE_READINESS.md) requires exact package metadata and
 zero-forward full initialization before fresh sizing/repeatability/full-pass authorization.
-No active worker or accepted sizing result exists; S2 scientific execution remains pending.
-A future worker requires fresh binding, qualification and explicit scope-specific authorization.
-S2 detector execution and training have not started.
+On October 4, 2026, the S2 repeatability campaign's machine review accepted 280 scientific calls
+across ten complete processes of 28 sentinel conditions each. The full corpus remains pending
+and requires separate owner authorization. The underlying receipts and raw evidence are preserved
+privately. A future runtime requires its own binding, qualification, and scope-specific
+authorization. Training has not started.
 
 The earlier 779-condition primary attempt remains `INCOMPLETE`, with zero accepted complete
 processes and zero accepted canonical calls. A separate interrupted 26-condition attempt before the
@@ -106,9 +108,31 @@ Historical incomplete-attempt accounting remains explicit:
 ## External GPU operational status
 
 External GPU tooling is provider-neutral. RunPod has been used operationally for M8 qualification
-and Stage R. Several bounded A40/A6000 allocation attempts on 2026-09-22 failed before Pod creation;
-they produced no detector calls and no new GPU spend. No Pod is active. These are infrastructure
-capacity blockers, not scientific failures.
+and Stage R. Several bounded A40/A6000 allocation attempts on 2026-09-22 failed before Pod creation
+and produced zero detector calls or new GPU spend. The December 8 Colab T4 setup probe captured
+stock toolchain and hardware information, passed a small stock-Torch CUDA operation, and verified
+runtime teardown. It executed zero detector calls and granted no S2 authorization.
+
+On December 10, a separate Colab T4 passed the frozen S2 development gate with Python 3.10.22,
+CUDA 11.8.89, and GCC/G++ 11.4.0. All seven pinned DSVT extensions built and imported with
+`sm_75` code. The assignment was removed and independently verified after 20 minutes 21 seconds.
+The build receipts contain binary hashes and logs. A fresh worker build is needed to create a
+reusable native artifact bundle.
+
+On December 11, the pinned Torch 2.1.0+cu118 and TensorRT 8.6.1 imported in that order in the
+same process in an isolated, driverless Linux CPU environment. The TensorRT wheels resolved
+CUDA 12 cuBLAS through the Python environment while Torch retained its CUDA 11 libraries. The
+CUDA 11.8 compiler prefix stays separate. The import check used zero Colab compute units.
+
+A separate December 11 T4 qualification attempt verified the staged inputs, passed the CUDA
+development and Torch–TensorRT import gates, and built and imported all seven `sm_75` extensions.
+Native bundle packaging stopped when `nvidia-smi` exited 12 while loading NVML. The assignment
+was released after 21 minutes 54 seconds, with a separate session listing confirming removal.
+The worker stopped before producing an input-gate receipt. The revised worker checks NVML access
+in its isolated environment before building. That change passed a CPU fixture and awaits live
+verification.
+
+Fresh worker qualification and zero-forward candidate readiness remain pending for Colab.
 
 ## Independent external evaluation
 
@@ -120,9 +144,8 @@ dataset-level benchmark. See [the detailed record](external/OMNILINK_OMNISIM_EVA
 ## Pending and future work
 
 - Qualify and bind a future external S2 runtime, including same-runtime CUDA structural preflight,
-  before seeking separate owner inference authorization. The CPU-only input ledger and exact
-  1,712-condition M7 XYZT identity proof are frozen; S2 detector execution and training have not
-  started.
+  before seeking separate full-corpus authorization. The CPU-only input ledger and exact
+  1,712-condition M7 XYZT identity proof remain frozen.
 - Production segmentation, camera fusion, broader learned representations, physical-sensor
   validation, and productionization remain future work.
 
