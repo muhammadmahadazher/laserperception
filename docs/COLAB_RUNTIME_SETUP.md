@@ -54,6 +54,7 @@ New-Item -ItemType Directory -Path $stage | Out-Null
 Copy-Item scripts/cloud/colab_smoke.py, scripts/cloud/colab_probe.py -Destination $stage
 $linux = (wsl --cd /tmp --exec wslpath -a $stage).Trim()
 Write-Output $linux
+# For a private D-Bus session stop here and use the WSL instructions below.
 wsl --cd $linux --exec bash -lc 'export PATH="$HOME/.local/bin:$PATH"; python3 colab_smoke.py --output cpu'
 $cpuResult = $LASTEXITCODE
 ```
@@ -88,7 +89,8 @@ if ($cpuResult -eq 0) {
 }
 ```
 
-From the same private WSL session, the GPU equivalent is
+If using a private D-Bus session, skip the PowerShell execution lines above. Run each
+smoke once from that WSL shell. After a successful CPU smoke, the GPU equivalent is
 `python3 colab_smoke.py --output gpu --cpu-evidence cpu --gpu T4 --confirmed-rate <confirmed-rate>`.
 
 When the provider gives no advance rate, a separately authorized one-off T4 setup probe can use
@@ -143,13 +145,13 @@ Get-ChildItem -LiteralPath $raw -Recurse -File | Get-FileHash -Algorithm SHA256
 
 The baseline is the frozen [S2 runtime handoff](m8/M8_S2_RUNTIME_HANDOFF.md) and
 [candidate-readiness contract](m8/M8_S2_CANDIDATE_READINESS.md). Compare measured stock Colab
-versions in the GPU receipt with those pins. Until a GPU receipt exists, the stock Colab versions
-and capacity are unverified.
+versions in the GPU receipt with those pins. Record stock versions per assignment.
+A previous inventory cannot establish the environment or capacity of a fresh worker.
 
 | Area | Isolated S2 environment and remaining check |
 | --- | --- |
 | Interpreter and numerical packages | Python 3.10 and NumPy 1.23.5. The Colab CLI's Python is a separate local tool environment. |
 | Torch stack | Torch `2.1.0+cu118` and torchvision `0.16.0+cu118` from the official cu118 index, `spconv-cu118==2.3.8`, `torch-scatter==2.1.2+pt21cu118`, and the exact candidate-readiness import dependencies. Verify wheel availability and imports on the chosen runtime. |
-| CUDA and native extensions | Complete CUDA 11.8 toolkit, GCC/G++ 11, headers and development libraries. Set `CUDA_HOME`, `CC=gcc-11` and `CXX=g++-11`, pass the repository's development checker, and build and import all seven pinned upstream extensions under a separately authorized task. |
+| CUDA and native extensions | Complete CUDA 11.8 toolkit, GCC/G++ 11, headers and development libraries. Set `CUDA_HOME`, `CC=gcc-11` and `CXX=g++-11`, pass the repository's development checker, and verify all seven pinned upstream imports. Under separate authorization, restore a hash-verified bundle compatible with this ABI and GPU architecture or build from pinned source. Stop on a restore mismatch. Never rebuild implicitly. |
 | GPU and capacity | Verify driver compatibility with cu118 and the chosen device's wheel and extension support. Setup inventory does not establish S2 peak memory or corpus throughput. |
 | Runtime identity | Any later candidate readiness or inference needs the applicable fresh machine binding, inputs and owner authorization. The smoke does not hydrate data, load a checkpoint, build the detector stack or execute S2. |
