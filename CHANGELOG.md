@@ -7,6 +7,10 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the third Colab staging failure and the subsequent accepted T4 engineering sizing
+  result. Two fresh processes completed four warmups and 32 measured forwards. Preserve
+  the separate historical repeatability result and the pending full corpus.
+
 - Record the second Colab sizing transfer failure, the affected input and retry timings,
   verified teardown and the remaining staging gate. No detector calls ran.
 

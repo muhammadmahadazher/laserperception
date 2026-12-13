@@ -182,16 +182,27 @@ follow-up. These are account readings without an itemized charge.
    receipt and link it to the next stage under the [readiness contract](m8/M8_S2_CANDIDATE_READINESS.md).
    Archive receipts off-worker and verify removal independently.
 
-### Colab sizing remains pending
+### Colab T4 engineering sizing accepted
 
 On December 13 the [first Colab sizing attempt](m8/M8_S2_COLAB_SIZING_ATTEMPT_1.md)
 verified all 18 planned inputs per process on CPU. Staging failed before worker launch.
 The [second attempt](m8/M8_S2_COLAB_SIZING_ATTEMPT_2.md) repeated the offline checks.
 One file recovered on retransmission, but a second file timed out twice. Independent
 session listings confirmed removal of both workers after their respective attempts.
-Neither reached native restoration, a sizing grant or a detector forward. No Colab sizing
-aggregate exists. A future attempt requires fresh authorization and complete remote
-inventory verification before repeating the gates above.
+Neither reached native restoration, a sizing grant or a detector forward.
+
+The [December 13 recovery campaign](m8/M8_S2_COLAB_SIZING.md) released a third worker
+after two fragments timed out. The next T4 verified all 99 files over Colab SSH, restored
+seven extensions without compilation, passed the fresh structural and zero-forward readiness
+gates, then completed two independent sizing processes under a distinct grant. The official
+aggregate accepted four warmups and 32 measured engineering calls. Median synchronized
+latency was 391.75 ms and peak Torch allocation was 2,818.41 MiB. Both campaign assignments
+were independently verified absent.
+
+`S2_RUNTIME_SIZED=true` applies to this measured runtime. The campaign made zero scientific
+calls. `S2_REPEATABILITY_AUTHORIZED=false` and `S2_FULL_CORPUS_AUTHORIZED=false`.
+The next scientific decision is owner review of a fresh repeatability campaign.
+Every new worker requires fresh qualification, binding and scope-specific authorization.
 
 ## Independent external evaluation
 
