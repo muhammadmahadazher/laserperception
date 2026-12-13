@@ -7,6 +7,9 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Document verified CPU coverage of all planned S2 sizing inputs and the first Colab
+  sizing transfer failure. The worker was released before detector execution.
+
 - Record the subsequent T4 restore of seven native extensions without recompilation, accepted
   S2 structural qualification and synchronized zero-forward candidate readiness.
 

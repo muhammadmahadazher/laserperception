@@ -51,8 +51,9 @@ are frozen. Its [CPU-only input freeze](m8/M8_S2_INPUT_FREEZE.md) records the co
 exact 1,712/1,712 M7 XYZT identity proof, and fresh-adapter replay. The October repeatability campaign
 accepted 280 calls. Full-corpus execution remains pending. The
 [Colab T4 handoff](PROJECT_STATUS.md#colab-t4-restore-and-zero-forward-readiness)
-covers verified native restoration and readiness. The next Colab step is separately authorized
-GT-blind sizing on a newly qualified worker.
+covers verified native restoration and readiness. After the
+[initial sizing upload failure](m8/M8_S2_COLAB_SIZING_ATTEMPT_1.md), the next Colab step
+is to verify transfer and run GT-blind sizing on a freshly authorized and qualified worker.
 
 ## Future directions
 
@@ -76,3 +77,14 @@ random sweep selection with identical historical-point caps, history span, detec
 points. Tune on development sequences and lock the policy before evaluation on held-out sequences.
 Report per-class and range/motion-stratified detection metrics, point-budget utilization, and
 latency including selection. Avoid ground-truth access during selection.
+
+**Exploratory hypothesis for cross-sensor budgeting.** Occupied pillars may help predict
+compute cost beyond raw point count. In the verified sizing inputs, B2 frames 322 and 69
+have 1,340,512 and 1,339,216 points respectively, yet their CPU candidate pillar counts
+are 14,163 and 32,774. This contrast shows why point caps can leave substantial variation
+in spatial occupancy. No measured cost relationship follows from these inputs alone.
+
+Outside frozen S2, compare point-only, pillar-only and joint predictors of synchronized
+latency and peak allocated memory. Group repeated arms and observations by source frame,
+hold out sequences and sensors, and charge the selection policy for estimating occupancy.
+Compare detection quality at matched measured compute budgets before adopting a new cap.

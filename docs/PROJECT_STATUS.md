@@ -182,10 +182,13 @@ follow-up. These are account readings without an itemized charge.
    receipt and link it to the next stage under the [readiness contract](m8/M8_S2_CANDIDATE_READINESS.md).
    Archive receipts off-worker and verify removal independently.
 
-The next Colab milestone is separately authorized [GT-blind sizing](m8/M8_S2_SIZING_EXECUTION.md).
-Repeat the fresh gates and bind the sizing-only grant to readiness. The CPU aggregate requires
-an actual USD/hour rate. Resolve that input before billing since a CU/hour reading alone does
-not establish it. Historical October repeatability remains separate.
+### Colab sizing remains pending
+
+On December 13 the [first Colab sizing attempt](m8/M8_S2_COLAB_SIZING_ATTEMPT_1.md)
+verified all 18 planned inputs per process on CPU. The new T4 stopped during upload before
+the worker launcher ran. Teardown was independently verified. No detector forwards ran and
+no sizing aggregate exists. The next attempt requires a fresh worker, new authorization and
+verification of the revised transfer path before repeating the gates above.
 
 ## Independent external evaluation
 
