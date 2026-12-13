@@ -80,7 +80,7 @@ pre-build gate. [Qualification attempt 2](m8/M8_S2_QUALIFICATION_ATTEMPT_2.md) s
 accepted 28/28 frozen inputs and both 7/7 same-runtime CUDA coordinate identities on an A40;
 its evidence is preserved and the temporary Pod was deleted. This historical policy is not
 portable and no active runtime exists. The [GT-blind sizing execution freeze](m8/M8_S2_SIZING_EXECUTION.md)
-adds a separate future sizing-only scope and two-process/36-call path, with no current execution.
+defines a separate sizing-only scope for two processes and 36 engineering calls.
 
 The [first S2 sizing attempt](m8/M8_S2_SIZING_ATTEMPT_1.md) passed fresh structural qualification
 but failed full model initialization because torchvision was absent, with zero engineering or
@@ -185,10 +185,13 @@ follow-up. These are account readings without an itemized charge.
 ### Colab sizing remains pending
 
 On December 13 the [first Colab sizing attempt](m8/M8_S2_COLAB_SIZING_ATTEMPT_1.md)
-verified all 18 planned inputs per process on CPU. The new T4 stopped during upload before
-the worker launcher ran. Teardown was independently verified. No detector forwards ran and
-no sizing aggregate exists. The next attempt requires a fresh worker, new authorization and
-verification of the revised transfer path before repeating the gates above.
+verified all 18 planned inputs per process on CPU. Staging failed before worker launch.
+The [second attempt](m8/M8_S2_COLAB_SIZING_ATTEMPT_2.md) repeated the offline checks.
+One file recovered on retransmission, but a second file timed out twice. Independent
+session listings confirmed removal of both workers after their respective attempts.
+Neither reached native restoration, a sizing grant or a detector forward. No Colab sizing
+aggregate exists. A future attempt requires fresh authorization and complete remote
+inventory verification before repeating the gates above.
 
 ## Independent external evaluation
 

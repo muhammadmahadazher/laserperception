@@ -7,6 +7,9 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the second Colab sizing transfer failure, the affected input and retry timings,
+  verified teardown and the remaining staging gate. No detector calls ran.
+
 - Document verified CPU coverage of all planned S2 sizing inputs and the first Colab
   sizing transfer failure. The worker was released before detector execution.
 
@@ -17,7 +20,7 @@ All notable changes to LaserPerception are documented here. The project follows
   history blocked runtime binding. The corrected archive passed CPU static checks.
 
 - Record the verified S2 native extension build on a Colab T4 and the pinned Torch and TensorRT
-  import check in an isolated Linux CPU environment. Colab qualification remains pending.
+  import check in an isolated Linux CPU environment.
 
 - Record the December 11 T4 qualification attempt. All seven extensions built and imported.
   An NVML loader error during bundle packaging stopped the worker before qualification.

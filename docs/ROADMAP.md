@@ -51,9 +51,11 @@ are frozen. Its [CPU-only input freeze](m8/M8_S2_INPUT_FREEZE.md) records the co
 exact 1,712/1,712 M7 XYZT identity proof, and fresh-adapter replay. The October repeatability campaign
 accepted 280 calls. Full-corpus execution remains pending. The
 [Colab T4 handoff](PROJECT_STATUS.md#colab-t4-restore-and-zero-forward-readiness)
-covers verified native restoration and readiness. After the
-[initial sizing upload failure](m8/M8_S2_COLAB_SIZING_ATTEMPT_1.md), the next Colab step
-is to verify transfer and run GT-blind sizing on a freshly authorized and qualified worker.
+covers verified native restoration and readiness. The
+[second sizing attempt](m8/M8_S2_COLAB_SIZING_ATTEMPT_2.md) stopped during upload.
+The next authorized worker must verify the full inventory after reassembly, restore the
+bundle and repeat qualification and readiness. A separate sizing grant then covers two
+fresh processes and aggregation on that worker.
 
 ## Future directions
 

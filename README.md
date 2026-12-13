@@ -69,8 +69,9 @@ The October S2 repeatability campaign accepted 280 calls across ten processes. F
 execution remains pending. See
 [project status](docs/PROJECT_STATUS.md#colab-t4-restore-and-zero-forward-readiness)
 for Colab T4 bundle restoration, structural qualification and zero-forward candidate readiness.
-The [first Colab sizing attempt](docs/m8/M8_S2_COLAB_SIZING_ATTEMPT_1.md) stopped during
-upload before any detector forwards.
+Both Colab sizing attempts stopped during upload. The
+[second attempt](docs/m8/M8_S2_COLAB_SIZING_ATTEMPT_2.md) isolated a repeated timeout on
+one input file. Colab sizing remains pending with zero detector forwards.
 
 ## Quick start — CPU first
 
