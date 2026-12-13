@@ -71,7 +71,9 @@ execution remains pending. See
 for Colab T4 bundle restoration, structural qualification and zero-forward candidate readiness.
 [Colab T4 engineering sizing](docs/m8/M8_S2_COLAB_SIZING.md) accepted 36 GT-blind
 forwards across two fresh processes. The 32 measured calls had a median latency of
-391.75 ms. No scientific calls ran in this campaign.
+391.75 ms. The separate [December T4 repeatability attempt](docs/m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_1.md)
+was incomplete. Seven sealed processes documented 196 calls before contact was lost
+during process eight. No ten-process review was accepted for that worker.
 
 ## Quick start — CPU first
 

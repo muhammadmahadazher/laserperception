@@ -7,6 +7,10 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Document the incomplete December T4 repeatability attempt, seven verified processes,
+  uncertain eighth process, teardown and worker-specific review requirements. Add separate
+  exploratory latency controls using only existing sizing data.
+
 - Record the third Colab staging failure and the subsequent accepted T4 engineering sizing
   result. Two fresh processes completed four warmups and 32 measured forwards. Preserve
   the separate historical repeatability result and the pending full corpus.

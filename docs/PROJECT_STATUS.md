@@ -201,8 +201,21 @@ were independently verified absent.
 
 `S2_RUNTIME_SIZED=true` applies to this measured runtime. The campaign made zero scientific
 calls. `S2_REPEATABILITY_AUTHORIZED=false` and `S2_FULL_CORPUS_AUTHORIZED=false`.
-The next scientific decision is owner review of a fresh repeatability campaign.
-Every new worker requires fresh qualification, binding and scope-specific authorization.
+These flags describe the sizing campaign only.
+
+### December T4 scientific repeatability incomplete
+
+The [December 14 T4 attempt](m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_1.md) passed fresh
+qualification and zero-forward readiness. Under a separate grant, seven sealed processes
+completed 196 calls. Contact was lost during process 08 and its count is unknown
+(196–224 scientific calls total). Independent listings confirmed backend removal.
+
+The seven records agreed on 336/336 available comparisons. The aggregator rejected
+the incomplete set. No ten-process review, owner attestation or full authorization exists
+for this attempt. The October result remains historical. Before another allocation,
+review interruption recovery and worker lifetime. Under v2 a new worker needs fresh
+qualification, readiness, separate grants and all ten passes on that worker.
+The full corpus and training remain pending.
 
 ## Independent external evaluation
 

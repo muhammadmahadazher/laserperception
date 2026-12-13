@@ -24,10 +24,9 @@ and scientific interpretation are published. It did not recover severe Pedestria
 the positive H5-over-H10 Car direction persisted; intensity causality is not established. The
 prospective S2 scientific protocol and S1-derived paired partitions are frozen. Its CPU-only
 input implementation, ledger, 1,712/1,712 M7 XYZT identity proof, and fresh replay are recorded
-in `docs/m8/M8_S2_INPUT_FREEZE.md`. The October S2 repeatability campaign accepted 280 calls;
-the full corpus remains pending. See `docs/PROJECT_STATUS.md` for current results, including the
-Colab T4 setup probe. Scientific inference requires a fresh, explicit, runtime-specific owner
-authorization.
+in `docs/m8/M8_S2_INPUT_FREEZE.md`. The October S2 repeatability campaign accepted 280 calls.
+Keep later attempts separate. See `docs/PROJECT_STATUS.md` for current results and blockers.
+Scientific inference requires a fresh, explicit, runtime-specific owner authorization.
 
 Within that frozen history, M6c is complete with a positive final R3 projected-reference ROS
 validation result; preserve the original R2 failure and D1 diagnosis. M5 remains conditional and inactive
