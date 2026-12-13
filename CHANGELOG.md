@@ -7,6 +7,9 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the December 13 T4 native bundle recovery and accepted S2 input gate. Missing Git
+  history blocked runtime binding. The corrected archive passed CPU static checks.
+
 - Record the verified S2 native extension build on a Colab T4 and the pinned Torch and TensorRT
   import check in an isolated Linux CPU environment. Colab qualification remains pending.
 

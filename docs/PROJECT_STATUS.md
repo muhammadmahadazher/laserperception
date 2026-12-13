@@ -116,8 +116,7 @@ runtime teardown. It executed zero detector calls and granted no S2 authorizatio
 On December 10, a separate Colab T4 passed the frozen S2 development gate with Python 3.10.22,
 CUDA 11.8.89, and GCC/G++ 11.4.0. All seven pinned DSVT extensions built and imported with
 `sm_75` code. The assignment was removed and independently verified after 20 minutes 21 seconds.
-The build receipts contain binary hashes and logs. A fresh worker build is needed to create a
-reusable native artifact bundle.
+That build preserved binary hashes and logs only.
 
 On December 11, the pinned Torch 2.1.0+cu118 and TensorRT 8.6.1 imported in that order in the
 same process in an isolated, driverless Linux CPU environment. The TensorRT wheels resolved
@@ -128,11 +127,22 @@ A separate December 11 T4 qualification attempt verified the staged inputs, pass
 development and Torch–TensorRT import gates, and built and imported all seven `sm_75` extensions.
 Native bundle packaging stopped when `nvidia-smi` exited 12 while loading NVML. The assignment
 was released after 21 minutes 54 seconds, with a separate session listing confirming removal.
-The worker stopped before producing an input-gate receipt. The revised worker checks NVML access
-in its isolated environment before building. That change passed a CPU fixture and awaits live
-verification.
+The worker stopped before producing an input-gate receipt.
 
-Fresh worker qualification and zero-forward candidate readiness remain pending for Colab.
+On December 13, a fresh T4 passed the isolated NVML checks, CUDA development gate and
+Torch–TensorRT import. All seven extensions built and imported with verified `sm_75` code.
+The controller verified the bundle and its members on the workstation before acknowledging
+the assignment and bundle digest. Private Drive readback confirmed the bundle and ABI manifest.
+
+The frozen input gate accepted 1,712 conditions. Runtime binding stopped because the shallow
+checkout lacked the required protocol freeze commit `5061d5d`. No runtime policy was issued.
+A separate session listing 26 minutes and 1.5 seconds after allocation confirmed
+removal. The account balance decreased by 0.51 CU.
+
+A corrected archive includes all three required historical commits. On Linux CPU, the reviewed
+source guard and static candidate checks passed with the recovered files in place. Native restore
+still requires verification on a fresh authorized GPU. Colab structural qualification and
+zero-forward candidate readiness remain pending.
 
 ## Independent external evaluation
 
