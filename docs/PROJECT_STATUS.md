@@ -140,9 +140,52 @@ A separate session listing 26 minutes and 1.5 seconds after allocation confirmed
 removal. The account balance decreased by 0.51 CU.
 
 A corrected archive includes all three required historical commits. On Linux CPU, the reviewed
-source guard and static candidate checks passed with the recovered files in place. Native restore
-still requires verification on a fresh authorized GPU. Colab structural qualification and
-zero-forward candidate readiness remain pending.
+source guard and static candidate checks passed with the recovered files in place.
+
+### Colab T4 restore and zero-forward readiness
+
+A second December 13 assignment ran the reviewed execution commit
+`e9df1b72657d11f7f1bb14720421f1a9ad56b05a` with the corrected checkout. The worker restored
+and imported all seven native extensions in 19.8 seconds with zero recompilations. Upload took
+184.8 seconds and isolated environment preparation took 301.0 seconds, including package
+downloads, development checks and Torch–TensorRT imports. These are single-session observations.
+
+| Reviewed stage | Measured result |
+| --- | --- |
+| Input gate | 1,712/1,712 frozen conditions |
+| Runtime binding | Fresh policy with matching worker, package and native identities |
+| Structural qualification | 28/28 exact XYZIT inputs, 7/7 B2–A2 and 7/7 D2–C2 CUDA coordinate identities |
+| Candidate readiness | Frozen DSVT-Pillar with TransFusion checkpoint loaded on `cuda:0`, eval mode and synchronization verified |
+
+The run loaded neither ground truth nor an evaluator. It made zero detector forwards and zero
+engineering or scientific calls. It establishes initialization on this T4. Inference memory,
+performance and full-corpus results remain unmeasured here. Independent teardown verification
+completed after 708.84 seconds. The balance fell from 198.72 CU to 198.60 CU, then 198.48 CU on
+follow-up. These are account readings without an itemized charge.
+
+### Reproducing the restore on another authorized worker
+
+1. Check the corrected archive and every transfer chunk against the private manifest. Verify
+   the reviewed HEAD and the protocol freeze, P1-E implementation and merge Git objects
+   offline. Run the source guard and static candidate checks with the pinned assets.
+2. Bind a fresh qualification-only grant to the worker. Match the sole T4 identity in the
+   provider and isolated environments. Scope provider loader paths to `nvidia-smi`. Verify
+   CUDA 11.8 development support and import Torch before TensorRT with its separate runtime
+   libraries.
+3. Verify the bundle against its external SHA-256 before extraction. Require the exact member
+   inventory, dependency lock, generated version, Python and Torch ABIs, glibc, compiler,
+   toolkit, ELF dependencies, symbol versions and `sm_75` code. Check all seven hashes and
+   fresh import paths. Stop on a mismatch. Acknowledge the verified digest for this assignment
+   and session only after confirming the durable off-worker copy.
+4. Use isolated Python and the reviewed `scripts/detection/run_m8_s2.py` modes in this order.
+   `input-gate`, `runtime-binding`, `qualification`, `candidate-readiness`. Verify each
+   receipt and link it to the next stage under the [readiness contract](m8/M8_S2_CANDIDATE_READINESS.md).
+   Archive receipts off-worker and verify removal independently.
+
+The next Colab milestone is separately authorized [GT-blind sizing](m8/M8_S2_SIZING_EXECUTION.md).
+Repeat the fresh gates and bind the sizing-only grant to readiness. The CPU aggregate requires
+an actual USD/hour rate. Resolve that input before billing since a CU/hour reading alone does
+not establish it. Historical October repeatability remains separate.
 
 ## Independent external evaluation
 

@@ -49,8 +49,10 @@ and persistence of the positive H5-over-H10 Car direction, without an intensity-
 The prospective [S2 scientific protocol](m8/M8_S2_PROTOCOL.md) and S1-derived paired partitions
 are frozen. Its [CPU-only input freeze](m8/M8_S2_INPUT_FREEZE.md) records the complete ledger,
 exact 1,712/1,712 M7 XYZT identity proof, and fresh-adapter replay. The October repeatability campaign
-accepted 280 calls. Full-corpus execution remains pending. A later Colab T4 setup probe recorded
-stock compatibility and verified teardown.
+accepted 280 calls. Full-corpus execution remains pending. The
+[Colab T4 handoff](PROJECT_STATUS.md#colab-t4-restore-and-zero-forward-readiness)
+covers verified native restoration and readiness. The next Colab step is separately authorized
+GT-blind sizing on a newly qualified worker.
 
 ## Future directions
 

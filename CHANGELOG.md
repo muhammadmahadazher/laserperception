@@ -7,6 +7,9 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the subsequent T4 restore of seven native extensions without recompilation, accepted
+  S2 structural qualification and synchronized zero-forward candidate readiness.
+
 - Record the December 13 T4 native bundle recovery and accepted S2 input gate. Missing Git
   history blocked runtime binding. The corrected archive passed CPU static checks.
 
