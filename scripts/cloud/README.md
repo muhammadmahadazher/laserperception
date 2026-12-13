@@ -1,4 +1,6 @@
-# External task persistence helper
+# External task scripts
+
+For the optional named Colab setup smoke, see the [Colab runbook](../../docs/COLAB_RUNTIME_SETUP.md).
 
 The `scripts/cloud/` path is retained for compatibility. Normal development is local and
 CPU-capable; Codex Cloud is not required. This helper only transfers a deliberately prepared task

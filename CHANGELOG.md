@@ -5,6 +5,13 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ## [Unreleased]
 
+### Added
+
+- Add an optional Colab setup smoke with verified backend teardown, a Windows/WSL runbook,
+  and CPU-only CI coverage using a mocked Colab CLI.
+- Add an explicit one-off T4 setup probe when Colab provides no advance rate, with account
+  verification, a live usage snapshot, and a bounded stock-Torch CUDA check.
+
 ### Research / M8 measurement
 
 - Require prospective S2 full candidate initialization with a zero-forward readiness receipt
