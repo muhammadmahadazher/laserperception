@@ -65,8 +65,18 @@ This does not establish intensity causality. The prospective
 [S2 scientific protocol](docs/m8/M8_S2_PROTOCOL.md) and S1-derived paired partitions are frozen.
 Its [CPU-only input freeze](docs/m8/M8_S2_INPUT_FREEZE.md) records the complete B2/C2/D2/F2
 ledger, 1,712/1,712 exact M7 XYZT projections, and a 28-condition fresh-adapter replay.
-External runtime binding and separate inference authorization remain pending. S2 detector
-execution and training have not started.
+The October S2 repeatability campaign accepted 280 calls across ten processes. Full-corpus
+execution remains pending. See
+[project status](docs/PROJECT_STATUS.md#colab-t4-restore-and-zero-forward-readiness)
+for Colab T4 bundle restoration, structural qualification and zero-forward candidate readiness.
+[Colab T4 engineering sizing](docs/m8/M8_S2_COLAB_SIZING.md) accepted 36 GT-blind
+forwards across two fresh processes. The 32 measured calls had a median latency of
+391.75 ms. The separate [December T4 repeatability attempt](docs/m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_1.md)
+was incomplete. Seven sealed processes documented 196 calls before contact was lost
+during process eight. No ten-process review was accepted for that worker.
+On December 19, a [fresh T4 campaign](docs/m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_2.md)
+passed the machine review with 280 calls and 504/504 discrete comparisons in agreement.
+The review is specific to the released worker. Full-corpus work still needs separate approval.
 
 ## Quick start — CPU first
 
@@ -173,9 +183,9 @@ remains visible; measurements that have not occurred say `Pending measurement`. 
   datasets/hardware; it does not establish universal LiDAR generalization.
 - M8 primary A2/E2 and zero-intensity measurements and their separate interpretations are complete.
   The intervention did not recover Pedestrian detection and left the positive H5-over-H10 Car
-  direction intact; it does not establish intensity causality. The S2 scientific protocol is frozen,
-  while input implementation, input identity proof, runtime binding, and authorization are pending.
-  S2 execution, DSVT training, and DSVT TensorRT parity remain blocked or unstarted.
+  direction intact; it does not establish intensity causality. The S2 protocol and input identity
+  proof are frozen. Full-corpus S2 requires separate owner authorization. DSVT training and DSVT
+  TensorRT parity remain future work.
 - Semantic APIs evaluate saved row-aligned results; no production segmentation model is included.
 - CPU tracking is deterministic infrastructure over precomputed detections, without an end-to-end
   detector/tracker benchmark.

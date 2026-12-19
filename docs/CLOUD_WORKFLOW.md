@@ -163,7 +163,8 @@ selected by this policy.
 
 The completed zero-intensity raw measurement used a separate, runtime-bound owner authorization;
 it grants no permission for new execution. See [Project status](PROJECT_STATUS.md) for its current
-scientific state. S2 and training have not started. The frozen S1 corpus, pass counts, feature
+scientific state. The October S2 repeatability result does not authorize the full corpus. The
+frozen S1 corpus, pass counts, feature
 order, evaluator, and failure accounting remain unchanged. Historical
 Stage R is preserved and cannot stand in for new-runtime Stage R. A bootstrap, successful transfer,
 or capacity check must never emit or manufacture scientific authorization.

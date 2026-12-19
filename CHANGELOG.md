@@ -7,6 +7,37 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the December 19 T4 repeatability machine review, 280 accepted calls,
+  504 exact discrete comparisons and independent recovery audit. Separate the
+  sentinel diagnostics, proposed worker protocol and research backlog from the
+  frozen scientific implementation.
+
+- Document the incomplete December T4 repeatability attempt, seven verified processes,
+  uncertain eighth process, teardown and worker-specific review requirements. Add separate
+  exploratory latency controls using only existing sizing data.
+
+- Record the third Colab staging failure and the subsequent accepted T4 engineering sizing
+  result. Two fresh processes completed four warmups and 32 measured forwards. Preserve
+  the separate historical repeatability result and the pending full corpus.
+
+- Record the second Colab sizing transfer failure, the affected input and retry timings,
+  verified teardown and the remaining staging gate. No detector calls ran.
+
+- Document verified CPU coverage of all planned S2 sizing inputs and the first Colab
+  sizing transfer failure. The worker was released before detector execution.
+
+- Record the subsequent T4 restore of seven native extensions without recompilation, accepted
+  S2 structural qualification and synchronized zero-forward candidate readiness.
+
+- Record the December 13 T4 native bundle recovery and accepted S2 input gate. Missing Git
+  history blocked runtime binding. The corrected archive passed CPU static checks.
+
+- Record the verified S2 native extension build on a Colab T4 and the pinned Torch and TensorRT
+  import check in an isolated Linux CPU environment.
+
+- Record the December 11 T4 qualification attempt. All seven extensions built and imported.
+  An NVML loader error during bundle packaging stopped the worker before qualification.
+
 - Require prospective S2 full candidate initialization with a zero-forward readiness receipt
   before sizing/repeatability/full authorization. Pin torchvision and the audited eager import
   dependencies; preserve the historical zero-call sizing failure. No GPU or science executed.
