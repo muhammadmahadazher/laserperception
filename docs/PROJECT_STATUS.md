@@ -203,7 +203,7 @@ were independently verified absent.
 calls. `S2_REPEATABILITY_AUTHORIZED=false` and `S2_FULL_CORPUS_AUTHORIZED=false`.
 These flags describe the sizing campaign only.
 
-### December T4 scientific repeatability incomplete
+### December 14 T4 scientific repeatability incomplete
 
 The [December 14 T4 attempt](m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_1.md) passed fresh
 qualification and zero-forward readiness. Under a separate grant, seven sealed processes
@@ -212,10 +212,23 @@ completed 196 calls. Contact was lost during process 08 and its count is unknown
 
 The seven records agreed on 336/336 available comparisons. The aggregator rejected
 the incomplete set. No ten-process review, owner attestation or full authorization exists
-for this attempt. The October result remains historical. Before another allocation,
-review interruption recovery and worker lifetime. Under v2 a new worker needs fresh
-qualification, readiness, separate grants and all ten passes on that worker.
-The full corpus and training remain pending.
+for this attempt. The October result remains historical.
+
+### December 19 T4 scientific repeatability accepted
+
+The [fresh repeatability campaign](m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_2.md)
+stopped one T4 before science after a dependency retrieval failure. A second T4
+restored all seven extensions without compilation, passed fresh qualification and
+zero-forward readiness, then completed ten independent processes. All 280 calls
+matched their incremental copies. The reviewed v2 aggregator accepted 504/504
+discrete comparisons and offline verification reproduced the review. These
+repetitions cover seven selected frames. They do not establish corpus performance.
+
+Both assignments were independently verified absent. No owner attestation or
+full-corpus authorization was issued. Under v2 another worker requires its own
+qualification, readiness, grants and ten repeatability processes before owner
+review. The [disposable-worker proposal](m8/M8_S2_DISPOSABLE_WORKERS_PROPOSAL_V1.md)
+is pending review. Full-corpus execution and training remain pending.
 
 ## Independent external evaluation
 

@@ -74,6 +74,9 @@ forwards across two fresh processes. The 32 measured calls had a median latency 
 391.75 ms. The separate [December T4 repeatability attempt](docs/m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_1.md)
 was incomplete. Seven sealed processes documented 196 calls before contact was lost
 during process eight. No ten-process review was accepted for that worker.
+On December 19, a [fresh T4 campaign](docs/m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_2.md)
+passed the machine review with 280 calls and 504/504 discrete comparisons in agreement.
+The review is specific to the released worker. Full-corpus work still needs separate approval.
 
 ## Quick start — CPU first
 

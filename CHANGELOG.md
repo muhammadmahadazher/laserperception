@@ -7,6 +7,11 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ### Research / M8 measurement
 
+- Record the December 19 T4 repeatability machine review, 280 accepted calls,
+  504 exact discrete comparisons and independent recovery audit. Separate the
+  sentinel diagnostics, proposed worker protocol and research backlog from the
+  frozen scientific implementation.
+
 - Document the incomplete December T4 repeatability attempt, seven verified processes,
   uncertain eighth process, teardown and worker-specific review requirements. Add separate
   exploratory latency controls using only existing sizing data.

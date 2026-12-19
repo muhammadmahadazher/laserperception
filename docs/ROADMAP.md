@@ -53,8 +53,11 @@ accepted 280 calls. Full-corpus execution remains pending. The
 [Colab T4 handoff](PROJECT_STATUS.md#colab-t4-restore-and-zero-forward-readiness)
 covers verified native restoration and readiness. The [T4 sizing aggregate](m8/M8_S2_COLAB_SIZING.md)
 accepted 36 engineering forwards. The [December T4 repeatability attempt](m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_1.md)
-stopped during process 08 after seven complete processes. Review evidence recovery
-and uninterrupted runtime requirements before authorizing another fresh worker.
+stopped during process 08 after seven complete processes. The separate
+[December 19 campaign](m8/M8_S2_COLAB_REPEATABILITY_ATTEMPT_2.md) accepted all 280
+calls on a fresh worker. No previous calls were reused. Choose a sufficiently long
+worker or review and validate the [prospective portability design](m8/M8_S2_DISPOSABLE_WORKERS_PROPOSAL_V1.md)
+before planning full passes.
 Under v2, qualify that worker, bind its policy, verify readiness and separately authorize
 ten fresh passes there. Full-corpus work requires an accepted review on the same
 runtime, owner attestation and a distinct grant.
@@ -68,6 +71,11 @@ specifically available hardware, and productionization. Each requires explicit
 scope, evidence gates, and applicable hardware/runtime authorization.
 
 ## Research backlog
+
+The [five adaptive history hypotheses](m8/ADAPTIVE_HISTORY_RESEARCH.md) specify
+matched-budget experiments for sweep completeness, occupancy, visibility and
+motion, cross-sensor regional selection and detector-independent preprocessing.
+Keep them separate from M8 replication. No new experiments are authorized.
 
 **Hypothesis — fixed-budget, region-adaptive sweep selection.** At a fixed historical-point budget
 per frame, a causal policy could allocate more older sweeps to sparse, motion-consistent regions
