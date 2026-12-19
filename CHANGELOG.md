@@ -5,6 +5,10 @@ All notable changes to LaserPerception are documented here. The project follows
 
 ## [Unreleased]
 
+### Fixed
+
+- Isolate temporary Git repositories in CPU tests from inherited checkout, index and config settings.
+
 ### Research / M8 measurement
 
 - Require prospective S2 full candidate initialization with a zero-forward readiness receipt
